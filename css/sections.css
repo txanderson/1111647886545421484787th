@@ -40,6 +40,7 @@
   font-size: clamp(2.05rem, 1.4rem + 1.7vw, 2.65rem); line-height: .92; letter-spacing: -.035em;
   color: #8E5C42; margin-bottom: .55rem;
 }
+.hero__title-l1 { letter-spacing: .02em; }
 .hero__lead { max-width: 40.5rem; font-size: 1rem; line-height: 1.5; color: #111; margin-bottom: .875rem; }
 .hero__lead strong { font-weight: 700; color: #000; }
 
@@ -88,6 +89,9 @@
 
 .br-wide { display: none; }
 .br-m { display: none; }
+
+/* Quebra de linha do título: 2 linhas ("... meio para" / "uma vida ...") a partir de 600px */
+@media (min-width: 600px) { .br-wide { display: inline; } }
 
 @media (min-width: 900px) {
   .br-wide { display: inline; }

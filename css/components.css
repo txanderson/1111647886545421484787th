@@ -259,5 +259,5 @@
   font-size: 1rem; line-height: 1.5; color: #3A393D;
 }
 
-/* Cartões lado a lado com a mesma altura (Terapia e Missão) */
-.psico .carousel__slide.card, .direct .carousel__slide.card { height: auto; }
+/* Cartões lado a lado com a mesma altura (Terapia, Missão e Sessões) */
+.psico .carousel__slide.card, .direct .carousel__slide.card, .sessions .carousel__slide.card { height: auto; }
