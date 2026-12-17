@@ -1,0 +1,167 @@
+/* ==========================================================
+   PÁGINAS DE CONTEÚDO / GUIAS & 404
+   ========================================================== */
+
+/* Hero editorial das páginas internas */
+.article-hero {
+  background: linear-gradient(180deg, #E5BBA5 0, var(--mist) 38%) var(--mist);
+  padding: clamp(2rem, 4.5vw, 3.5rem) 0 clamp(2rem, 4vw, 3rem);
+}
+.article-hero__inner {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.breadcrumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
+  margin-bottom: 1.25rem;
+  font-size: var(--step--1); color: var(--ink-soft);
+}
+.breadcrumb a { color: var(--clay-700); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumb a:hover { color: var(--brand-hover); }
+.breadcrumb__sep { opacity: .55; user-select: none; }
+
+.article-hero__title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(2rem, 1.35rem + 2.4vw, 3.2rem);
+  line-height: 1.12; letter-spacing: -.02em;
+  color: #8E5C42; margin-bottom: 1rem;
+}
+.article-hero__lead {
+  font-size: clamp(1.02rem, .95rem + .3vw, 1.18rem);
+  line-height: 1.6; color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+.article-author {
+  display: flex; align-items: center; gap: .9rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(42, 31, 27, .12);
+}
+.article-author__avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  object-fit: cover; object-position: 50% 18%;
+  border: 2px solid #fff; box-shadow: 0 4px 12px rgba(42, 31, 27, .14);
+  flex: none;
+}
+.article-author__meta { display: grid; gap: .1rem; font-size: .9rem; line-height: 1.35; }
+.article-author__meta strong { color: var(--ink); font-weight: 600; }
+.article-author__meta span { color: var(--ink-soft); }
+
+/* Corpo do guia */
+.article-body {
+  padding: clamp(1rem, 3vw, 2rem) 0 var(--section-y);
+}
+.article-card {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4.5vw, 3.5rem);
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: grid; gap: 1.35rem;
+}
+.article-card h2 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+  line-height: 1.2; color: var(--clay-600);
+  margin-top: 1rem;
+}
+.article-card h2:first-child { margin-top: 0; }
+.article-card h3 {
+  font-family: var(--font-body); font-weight: 700;
+  font-size: clamp(1.08rem, 1rem + .3vw, 1.22rem);
+  line-height: 1.35; color: var(--ink);
+  margin-top: .4rem;
+}
+.article-card p { color: var(--ink); line-height: 1.72; }
+.article-card a:not(.btn) {
+  color: var(--clay-700); font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.article-card a:not(.btn):hover { color: var(--brand-hover); }
+
+.article-callout {
+  padding: 1.35rem 1.5rem;
+  border-left: 5px solid var(--brand);
+  border-radius: 0 16px 16px 0;
+  background: #FAF6F3;
+  display: grid; gap: .6rem;
+}
+.article-callout strong { color: var(--clay-700); }
+
+/* Caixa de CTA no final do guia */
+.article-cta {
+  max-width: 52rem;
+  margin: 2rem auto 0;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  background: linear-gradient(160deg, var(--clay-500), #935130);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 22px 40px -22px rgba(60, 25, 10, .6);
+  display: grid; gap: 1.25rem; align-items: center;
+}
+.article-cta h2 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.15rem);
+  line-height: 1.18; color: #fff; margin-bottom: .45rem;
+}
+.article-cta p { color: rgba(255, 255, 255, .94); line-height: 1.6; }
+@media (min-width: 768px) {
+  .article-cta { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; }
+}
+
+/* FAQ interno e artigos relacionados */
+.article-faq {
+  max-width: 52rem;
+  margin: 2.5rem auto 0;
+}
+.article-faq .section-head { margin-bottom: 1.5rem; }
+
+.related-guides {
+  max-width: 52rem;
+  margin: 3rem auto 0;
+}
+.related-guides__title {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.55rem, 1.2rem + 1.3vw, 2.1rem);
+  color: var(--clay-600); text-align: center;
+  margin-bottom: 1.5rem;
+}
+.related-guides__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem;
+}
+@media (min-width: 700px) {
+  .related-guides__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Página 404 */
+.error-page {
+  padding: clamp(3.5rem, 9vw, 6.5rem) 0;
+}
+.error-card {
+  max-width: 44rem; margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  background: #fff; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  display: grid; justify-items: center; gap: 1rem;
+}
+.error-card__code {
+  font-family: var(--font-display); font-size: clamp(3rem, 2rem + 4vw, 4.75rem);
+  line-height: 1; color: var(--brand);
+}
+.error-card__actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem;
+  margin-top: .75rem;
+}
+.error-card__links {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.4rem;
+  margin-top: 1.25rem; padding-top: 1.25rem;
+  border-top: 1px solid rgba(42, 31, 27, .1);
+  font-size: .9375rem;
+}
+.error-card__links a {
+  color: var(--clay-700); font-weight: 500;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.error-card__links a:hover { color: var(--brand-hover); }
