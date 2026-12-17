@@ -847,29 +847,6 @@ def build_jsonld(page: dict) -> str:
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 
-def render_breadcrumb(page: dict) -> str:
-    bc = page.get("breadcrumb")
-    if not bc:
-        return ""
-    items = []
-    last = len(bc) - 1
-    for idx, (label, href) in enumerate(bc):
-        if idx == last:
-            items.append(f'      <li><span aria-current="page">{esc(label)}</span></li>')
-        else:
-            items.append(f'      <li><a href="{esc(href)}">{esc(label)}</a></li>')
-    joined = "\n".join(items)
-    return (
-        '\n<nav class="breadcrumb" aria-label="Caminho de navegação">\n'
-        '  <div class="container">\n'
-        '    <ol class="breadcrumb__list">\n'
-        f"{joined}\n"
-        "    </ol>\n"
-        "  </div>\n"
-        "</nav>\n"
-    )
-
-
 def render_regional(page: dict, wa_href: str) -> str:
     reg = page["regional"]
     if not reg:
@@ -1125,7 +1102,6 @@ def render_page(page: dict) -> str:
     wa_href = wa_url(phone["raw"], page["wa_msg"])
     jsonld = build_jsonld(page)
     nav_items_html = render_nav_items(page)
-    breadcrumb_html = render_breadcrumb(page)
     regional_html = render_regional(page, wa_href)
     pillar_guide_html = render_pillar_guide(page)
     mission_html = render_mission_section(page)
@@ -1255,7 +1231,7 @@ def render_page(page: dict) -> str:
 </header>
 
 <main id="conteudo">
-{breadcrumb_html}
+
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-titulo">
   <div class="hero__watermark" aria-hidden="true"><span>PSICOLOGIA</span><span>PSICOLOGIA</span></div>
