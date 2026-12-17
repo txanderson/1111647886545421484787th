@@ -475,6 +475,3 @@
 @media (min-width: 900px) {
   .regional__card { grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr); gap: 2.5rem; align-items: start; }
 }
-@media (max-width: 899px) {
-  .breadcrumb__list { justify-content: center; }
-}

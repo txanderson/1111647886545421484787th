@@ -250,21 +250,6 @@
   .fab--up { width: 50px; height: 50px; right: calc(23px + env(safe-area-inset-right, 0px)); bottom: calc(94px + env(safe-area-inset-bottom, 0px)); }
 }
 
-/* ---------- Breadcrumb (subpáginas) ---------- */
-.breadcrumb {
-  margin-bottom: 1.25rem;
-  font-size: var(--step--1);
-  color: var(--ink-soft);
-}
-.breadcrumb__list {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem;
-}
-.breadcrumb__list li { display: inline-flex; align-items: center; gap: .5rem; }
-.breadcrumb__list li + li::before { content: "/"; opacity: .55; }
-.breadcrumb__list a { color: var(--clay-700); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(143, 72, 36, .35); }
-.breadcrumb__list a:hover { color: var(--ink); text-decoration-color: currentColor; }
-.breadcrumb__list [aria-current="page"] { color: var(--ink); font-weight: 600; }
-
 /* ---------- Rodapé ---------- */
 .site-footer {
   background: #fff; text-align: center;

@@ -2,7 +2,7 @@
 """
 Gerador estático do site thalitamacedo.com.br.
 Mantém todas as 16 páginas sincronizadas com layout, acessibilidade,
-JSON-LD sem conflitos, breadcrumbs visíveis, linkagem interna e conteúdo único.
+JSON-LD sem conflitos, breadcrumbs estruturados, linkagem interna e conteúdo único.
 
 Uso (a partir da raiz do projeto):
     python _tools/build.py
@@ -713,27 +713,6 @@ def build_jsonld(page: dict) -> str:
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 
-def render_breadcrumb(page: dict) -> str:
-    if not page["breadcrumb"]:
-        return ""
-    items = []
-    last = len(page["breadcrumb"]) - 1
-    for i, (label, href) in enumerate(page["breadcrumb"]):
-        safe_label = esc(label)
-        if i == last:
-            items.append(f'        <li><span aria-current="page">{safe_label}</span></li>')
-        else:
-            items.append(f'        <li><a href="{esc(href)}">{safe_label}</a></li>')
-    joined = "\n".join(items)
-    return (
-        '    <nav class="breadcrumb" aria-label="Navegação estrutural">\n'
-        '      <ol class="breadcrumb__list">\n'
-        f"{joined}\n"
-        "      </ol>\n"
-        "    </nav>\n"
-    )
-
-
 def render_regional(page: dict, wa_href: str) -> str:
     reg = page["regional"]
     if not reg:
@@ -827,7 +806,6 @@ def render_page(page: dict) -> str:
     phone = page["phone"]
     wa_href = wa_url(phone["raw"], page["wa_msg"])
     jsonld = build_jsonld(page)
-    breadcrumb_html = render_breadcrumb(page)
     regional_html = render_regional(page, wa_href)
     faq_html = render_faq(page)
     footer_regions_html = render_footer_regions(page["url"])
@@ -931,7 +909,7 @@ def render_page(page: dict) -> str:
   <div class="hero__watermark" aria-hidden="true"><span>PSICOLOGIA</span><span>PSICOLOGIA</span></div>
 
   <div class="container">
-{breadcrumb_html}    <div class="hero__grid">
+    <div class="hero__grid">
       <div class="hero__text">
         <p class="hero__years reveal" style="--d:0ms">+ de 6 anos</p>
         <h1 id="hero-titulo" class="hero__title reveal" style="--d:80ms">{page["hero_h1"]}</h1>
