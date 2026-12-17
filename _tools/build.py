@@ -528,7 +528,6 @@ PAGES = [
                 "Agendamento pelo WhatsApp (77) 99919-3730",
             ],
             "nearby": [
-                ("Perto de Mim (Online)", "/terapia-de-casal/perto-de-mim/"),
                 ("São Paulo", "/terapia-de-casal/sao-paulo/"),
             ],
         },
@@ -851,7 +850,7 @@ def render_pillar_locations(page: dict) -> str:
     if not page.get("is_pillar"):
         return ""
     sp_pages = [p for p in PAGES if p["unit"] == "sp"]
-    other_pages = [p for p in PAGES if p["path"] in ("terapia-de-casal/vitoria-da-conquista/index.html", "terapia-de-casal/perto-de-mim/index.html")]
+    other_pages = [p for p in PAGES if p["path"] == "terapia-de-casal/vitoria-da-conquista/index.html"]
     sp_links = "\n".join(
         f'            <li><a href="{esc(p["url"].replace(SITE, ""))}">{esc(p["nav_label"])}</a></li>'
         for p in sp_pages
@@ -877,7 +876,7 @@ def render_pillar_locations(page: dict) -> str:
           </ul>
         </div>
         <div class="locations__group">
-          <h3>Bahia e Atendimento Online</h3>
+          <h3>Bahia</h3>
           <ul class="locations__list">
 {other_links}
           </ul>

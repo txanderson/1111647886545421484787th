@@ -278,6 +278,7 @@
 
 /* ---------- COMO FUNCIONAM AS SESSÕES ---------- */
 .sessions { background: linear-gradient(180deg, var(--clay-500), #935130); }
+.psico + .sessions { margin-top: clamp(3rem, 6vw, 5rem); }
 .sessions__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; }
 .sessions__photo { width: min(100%, 26rem); margin-inline: auto; }
 @media (min-width: 1025px) {
@@ -529,7 +530,7 @@
 .guide__card p { color: var(--ink); line-height: 1.6; }
 
 /* ---------- REGIÕES ATENDIDAS (apenas na página pilar /terapia-de-casal/) ---------- */
-.locations { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.locations { padding: 0 0 clamp(2rem, 4vw, 3rem); }
 .locations__card {
   display: grid; gap: 1.5rem;
   padding: clamp(1.75rem, 4vw, 2.75rem);
