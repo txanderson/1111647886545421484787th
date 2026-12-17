@@ -127,10 +127,10 @@
   display: inline-flex; align-items: center; gap: .4rem;
   align-self: flex-start; margin-top: auto; padding-top: .5rem;
   font-weight: 600; font-size: .95rem; color: var(--clay-700);
-  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(143, 72, 36, .35);
-  transition: color .2s, text-decoration-color .2s;
+  text-decoration: none;
+  transition: color .2s;
 }
-.card__more:hover { color: var(--ink); text-decoration-color: currentColor; }
+.card__more:hover { color: var(--ink); }
 
 /* Cartão com "marcador" pendurado no topo */
 .card--icon { padding-top: 0; gap: 1rem; }

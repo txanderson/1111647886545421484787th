@@ -1067,12 +1067,10 @@ def render_mission_section(page: dict) -> str:
 """
 
 
-def render_footer_html(logo_href: str, footer_logo_aria: str, prefix: str) -> str:
-    return f"""<!-- ============ RODAPÉ ============ -->
-<footer class="site-footer">
-  <a class="site-footer__logo" href="{logo_href}" aria-label="{footer_logo_aria}">
-    <img src="{prefix}img/logo-rodape.svg" width="640" height="372" loading="lazy" decoding="async" alt="">
-  </a>
+def render_footer_html(logo_href: str, footer_logo_aria: str, prefix: str, is_home: bool = False) -> str:
+    nav_html = ""
+    if not is_home:
+        nav_html = """
   <nav class="site-footer__nav" aria-label="Links do rodapé">
     <ul class="site-footer__links">
       <li><a href="/">Início</a></li>
@@ -1081,7 +1079,12 @@ def render_footer_html(logo_href: str, footer_logo_aria: str, prefix: str) -> st
       <li><a href="/terapia-de-casal/vitoria-da-conquista/">Vitória da Conquista</a></li>
       <li><a href="/politica-de-privacidade/">Política de Privacidade</a></li>
     </ul>
-  </nav>
+  </nav>"""
+    return f"""<!-- ============ RODAPÉ ============ -->
+<footer class="site-footer">
+  <a class="site-footer__logo" href="{logo_href}" aria-label="{footer_logo_aria}">
+    <img src="{prefix}img/logo-rodape.svg" width="640" height="372" loading="lazy" decoding="async" alt="">
+  </a>{nav_html}
   <p class="site-footer__emergency">Este site não oferece atendimento de emergência. Em situações de crise ou risco de vida no Brasil, ligue gratuitamente para o CVV (188) ou SAMU (192).</p>
   <p class="site-footer__copy">Copyright © <span data-year>2026</span> Thalita Macedo · CRP 03/22065 - Todos os direitos reservados.</p>
 </footer>"""
@@ -1107,7 +1110,7 @@ def render_page(page: dict) -> str:
     mission_html = render_mission_section(page)
     pillar_locations_html = render_pillar_locations(page)
     faq_html = render_faq(page)
-    footer_html = render_footer_html(logo_href, footer_logo_aria, prefix)
+    footer_html = render_footer_html(logo_href, footer_logo_aria, prefix, is_home=is_home)
     casal_card_more = '\n            <a class="card__more" href="/terapia-de-casal/">Saiba mais sobre Terapia de Casal →</a>' if is_home else ""
     rc = REGIONAL_COPY.get(page.get("slug", ""), {})
     hero_lead2 = rc.get("hero_lead2", page["hero_lead2"])
