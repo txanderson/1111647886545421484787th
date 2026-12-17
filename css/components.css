@@ -119,6 +119,14 @@
 }
 .card__title--center { text-align: center; }
 .card__cta { align-self: flex-start; margin-top: auto; }
+.card__more {
+  display: inline-flex; align-items: center; gap: .4rem;
+  align-self: flex-start; margin-top: auto; padding-top: .5rem;
+  font-weight: 600; font-size: .95rem; color: var(--clay-700);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(143, 72, 36, .35);
+  transition: color .2s, text-decoration-color .2s;
+}
+.card__more:hover { color: var(--ink); text-decoration-color: currentColor; }
 
 /* Cartão com "marcador" pendurado no topo */
 .card--icon { padding-top: 0; gap: 1rem; }
@@ -258,27 +266,6 @@
 }
 .site-footer__logo { display: block; width: fit-content; margin-inline: auto; }
 .site-footer__logo img { width: clamp(200px, 52vw, 260px); height: auto; margin-inline: auto; }
-.site-footer__regions {
-  width: min(100% - 2 * var(--gutter), 1040px);
-  margin: 2rem auto 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid #EAEAEA;
-  text-align: center;
-}
-.site-footer__regions-title {
-  font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--ink-soft); margin-bottom: .85rem;
-}
-.site-footer__regions-list {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem 1.1rem;
-  font-size: .875rem; line-height: 1.5; color: var(--ink-soft);
-}
-.site-footer__regions-list a {
-  padding: .15rem .25rem; border-radius: 6px;
-  transition: color .2s;
-}
-.site-footer__regions-list a:hover { color: var(--clay-700); text-decoration: underline; text-underline-offset: 3px; }
-.site-footer__regions-list a[aria-current="page"] { color: var(--clay-700); font-weight: 600; }
 .site-footer__copy {
   width: min(100% - 2 * var(--gutter), 1140px); margin: 1.75rem auto 0;
   padding: 1.55rem 0 calc(1.55rem + env(safe-area-inset-bottom, 0px));

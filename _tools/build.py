@@ -14,7 +14,7 @@ import urllib.parse
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://thalitamacedo.com.br"
-LASTMOD = "2026-12-16"
+LASTMOD = "2026-12-17"
 
 IMG_1X1 = f"{SITE}/img/thalita-1x1.jpg"
 IMG_4X3 = f"{SITE}/img/thalita-4x3.jpg"
@@ -24,6 +24,10 @@ IMG_LIST = [IMG_1X1, IMG_4X3, IMG_16X9]
 
 KNOWS_ABOUT = [
     "Terapia de casal",
+    "Psicóloga de casal",
+    "Psicólogo de casal",
+    "Terapeuta de casais",
+    "Terapia de casal online",
     "Psicoterapia individual",
     "Terapia Cognitivo-Comportamental",
     "Ansiedade",
@@ -118,14 +122,14 @@ def wa_url(phone_raw: str, msg: str) -> str:
     return f"https://api.whatsapp.com/send?phone={phone_raw}&amp;text={encoded}"
 
 
-def sp_neighborhood(slug: str, name: str, lat: float, lon: float, prep: str, copy_p1: str, copy_p2: str, faq_q: str, faq_a: str, unit_note: str):
+def sp_neighborhood(slug: str, name: str, lat: float, lon: float, prep: str, copy_p1: str, copy_p2: str, faq_q: str, faq_a: str, unit_note: str, nearby: list):
     return {
         "path": f"terapia-de-casal/{slug}/index.html",
         "url": f"{SITE}/terapia-de-casal/{slug}/",
         "nav_label": name,
-        "title": f"Terapia de Casal {prep} {name} | Psicóloga Thalita Macedo",
-        "og_title": f"Terapia de Casal {prep} {name} | Psicóloga Thalita Macedo",
-        "description": f"Terapia de casal para casais {prep} {name}, em São Paulo, com a psicóloga Thalita Macedo (CRP 03/22065). Atendimento online e presencial baseado na TCC.",
+        "title": f"Terapia de Casal {prep} {name} | Psicóloga de Casal",
+        "og_title": f"Terapia de Casal {prep} {name} | Psicóloga de Casal Thalita Macedo",
+        "description": f"Terapia de casal {prep} {name} (SP) com a psicóloga de casal Thalita Macedo (CRP 03/22065). Atendimento online e presencial baseado na TCC.",
         "phone": PHONE_SP,
         "wa_msg": f"Olá, Thalita. Gostaria de saber mais sobre a terapia de casal ({name} - SP), por favor.",
         "unit": "sp",
@@ -152,12 +156,12 @@ def sp_neighborhood(slug: str, name: str, lat: float, lon: float, prep: str, cop
             ("Terapia de Casal", "/terapia-de-casal/"),
             (name, f"/terapia-de-casal/{slug}/"),
         ],
-        "hero_h1": f'<span class="hero__title-l1">Terapia de casal {prep}<br class="br-m"> {name}</span><br class="br-wide"> com foco em diálogo e<br class="br-m"> acolhimento.',
-        "hero_lead1": f"Sou <strong>psicóloga clínica</strong> e terapeuta de casais, atendendo casais {prep} {name} e de toda São Paulo.",
+        "hero_h1": f'<span class="hero__title-l1">Terapia de casal {prep}<br class="br-m"> {name}</span><br class="br-wide"> com psicóloga de casal<br class="br-m"> e acolhimento.',
+        "hero_lead1": f"Sou Thalita Macedo, <strong>psicóloga de casal</strong> atendendo casais {prep} {name} e de toda São Paulo.",
         "hero_lead2": "Com base na Terapia Cognitivo-Comportamental (TCC), trabalhamos padrões de comunicação, confiança e alinhamento emocional no ritmo da rotina do casal.",
         "regional": {
             "eyebrow": f"{name} · São Paulo",
-            "title": f"Atendimento para casais {prep} {name}",
+            "title": f"Psicóloga de casal para quem está {prep} {name}",
             "paragraphs": [copy_p1, copy_p2],
             "meta_title": "Detalhes do atendimento",
             "bullets": [
@@ -166,6 +170,7 @@ def sp_neighborhood(slug: str, name: str, lat: float, lon: float, prep: str, cop
                 "Sessões de 50 minutos, semanais ou a cada dez dias",
                 "Agendamento direto pelo WhatsApp (11) 91562-8953",
             ],
+            "nearby": nearby,
         },
         "extra_faq": (faq_q, faq_a),
     }
@@ -177,68 +182,48 @@ PAGES = [
         "url": f"{SITE}/",
         "nav_label": "Início",
         "is_home": True,
-        "title": "Psicóloga Thalita Macedo | Terapia de Casal",
-        "og_title": "Thalita Macedo | Psicóloga clínica e terapeuta de casais",
-        "description": "Psicóloga clínica e terapeuta de casais, com mais de 6 anos de experiência. Terapia baseada em evidências.",
+        "title": "Psicóloga de Casal e Terapia de Casal | Thalita Macedo",
+        "og_title": "Psicóloga de Casal e Terapia de Casal | Thalita Macedo",
+        "description": "Psicóloga de casal e terapeuta de casais (CRP 03/22065). Terapia de casal e individual baseada na TCC, online e presencial em São Paulo e Vitória da Conquista.",
         "phone": PHONE_SP,
         "wa_msg": "Olá, Thalita. Eu gostaria de saber mais sobre a terapia, por favor.",
         "unit": "main",
-        "area_served": [
-            {
-                "@type": "AdministrativeArea",
-                "name": "Estado de São Paulo",
-                "containedInPlace": {"@type": "Country", "name": "Brasil"},
-            },
-            {
-                "@type": "AdministrativeArea",
-                "name": "Bahia",
-                "containedInPlace": {"@type": "Country", "name": "Brasil"},
-            },
-            {"@type": "Country", "name": "Brasil"},
-        ],
+        "area_served": AREA_SERVED_ALL,
         "breadcrumb": None,
-        "hero_h1": '<span class="hero__title-l1">A terapia como meio<br class="br-m"> para</span><br class="br-wide"> uma vida que vale a<br class="br-m"> pena ser vivida.',
-        "hero_lead1": "Sou <strong>psicóloga clínica</strong> e terapeuta de casais.",
-        "hero_lead2": "Juntos, vamos explorar suas experiências, compreender os padrões que influenciam sua vida e construir caminhos que favoreçam o bem-estar emocional, individual e nas relações.",
+        "hero_h1": '<span class="hero__title-l1">Terapia de casal e<br class="br-m"> individual</span><br class="br-wide"> para uma vida que vale a<br class="br-m"> pena ser vivida.',
+        "hero_lead1": "Sou Thalita Macedo, <strong>psicóloga de casal</strong> e psicóloga clínica com mais de 6 anos de experiência.",
+        "hero_lead2": "Juntos, vamos explorar suas experiências, compreender os padrões que influenciam sua vida e seu relacionamento, e construir caminhos para o bem-estar emocional.",
         "regional": None,
-        "extra_faq": None,
+        "extra_faq": (
+            "Quando procurar uma psicóloga ou psicólogo de casal?",
+            "O acompanhamento com uma psicóloga ou psicólogo de casal é indicado sempre que o relacionamento enfrenta conflitos repetitivos, afastamento emocional, dificuldade de comunicação, quebra de confiança ou dúvidas sobre o futuro a dois — mas também ajuda de forma preventiva, antes que os desgastes se acumulem.",
+        ),
     },
     {
         "path": "terapia-de-casal/index.html",
         "url": f"{SITE}/terapia-de-casal/",
         "nav_label": "Terapia de Casal",
-        "title": "Terapia de Casal | Psicóloga Thalita Macedo",
-        "og_title": "Terapia de Casal | Psicóloga Thalita Macedo",
-        "description": "Terapia de casal com a psicóloga Thalita Macedo (CRP 03/22065). Atendimento baseado na Terapia Cognitivo-Comportamental para fortalecer o diálogo e a confiança.",
+        "is_pillar": True,
+        "title": "Terapia de Casal: Psicóloga de Casal | Thalita Macedo",
+        "og_title": "Terapia de Casal com Psicóloga de Casal | Thalita Macedo",
+        "description": "Procurando terapia de casal, psicóloga de casal ou psicólogo de casal? Atendimento baseado na TCC com Thalita Macedo (CRP 03/22065), online e presencial.",
         "phone": PHONE_SP,
         "wa_msg": "Olá, Thalita. Gostaria de saber mais sobre a terapia de casal, por favor.",
         "unit": "main",
-        "area_served": [
-            {
-                "@type": "AdministrativeArea",
-                "name": "Estado de São Paulo",
-                "containedInPlace": {"@type": "Country", "name": "Brasil"},
-            },
-            {
-                "@type": "AdministrativeArea",
-                "name": "Bahia",
-                "containedInPlace": {"@type": "Country", "name": "Brasil"},
-            },
-            {"@type": "Country", "name": "Brasil"},
-        ],
+        "area_served": AREA_SERVED_ALL,
         "breadcrumb": [
             ("Início", "/"),
             ("Terapia de Casal", "/terapia-de-casal/"),
         ],
-        "hero_h1": '<span class="hero__title-l1">Terapia de casal para<br class="br-m"> reconstruir</span><br class="br-wide"> o diálogo e fortalecer<br class="br-m"> o vínculo.',
-        "hero_lead1": "Atendimento em <strong>terapia de casal</strong> baseado na Terapia Cognitivo-Comportamental (TCC).",
-        "hero_lead2": "Um espaço ético, neutro e estruturado para que o casal compreenda ciclos de conflito, recupere a escuta mútua e tome decisões mais conscientes sobre a relação.",
+        "hero_h1": '<span class="hero__title-l1">Terapia de casal com<br class="br-m"> psicóloga</span><br class="br-wide"> para reconstruir o diálogo<br class="br-m"> e fortalecer o vínculo.',
+        "hero_lead1": "Atendimento com <strong>psicóloga de casal</strong> baseado na Terapia Cognitivo-Comportamental (TCC), online e presencial.",
+        "hero_lead2": "Um espaço ético, neutro e estruturado para que o casal compreenda ciclos de conflito, recupere a escuta mútua e tome decisões conscientes sobre a relação.",
         "regional": {
             "eyebrow": "Especialidade",
             "title": "Como a Terapia de Casal na TCC ajuda o relacionamento",
             "paragraphs": [
-                "A terapia de casal não serve para apontar culpados, mas para identificar os padrões de pensamento, fala e reação que mantêm o relacionamento preso em desgastes repetitivos. Nas sessões, os dois parceiros têm espaço igual de escuta para expressar necessidades, limites e expectativas com segurança.",
-                "O acompanhamento é indicado tanto para momentos de crise aguda — como quebra de confiança, afastamento afetivo ou dúvidas sobre a continuidade da relação — quanto para casais que desejam alinhar projetos de vida, melhorar a intimidade e prevenir o acúmulo de mágoas.",
+                "Muitas pessoas que pesquisam por um psicólogo de casal ou psicóloga de casal temem entrar em um ambiente de julgamento. Na prática clínica, a terapia de casal não serve para apontar culpados, mas para identificar os padrões de pensamento, fala e reação que mantêm o relacionamento preso em desgastes repetitivos, garantindo espaço igual de escuta aos dois parceiros.",
+                "O acompanhamento é indicado tanto para momentos de crise aguda — como traição, quebra de confiança, afastamento afetivo ou dúvidas sobre a separação — quanto para casais que desejam alinhar projetos de vida, melhorar a intimidade e prevenir o acúmulo de mágoas.",
             ],
             "meta_title": "Formato da terapia de casal",
             "bullets": [
@@ -248,18 +233,41 @@ PAGES = [
                 "Atendimento online para todo o Brasil e presencial (SP e Vitória da Conquista)",
             ],
         },
-        "extra_faq": (
-            "Como funciona a primeira sessão de terapia de casal?",
-            "Na primeira sessão, ouvimos a história do relacionamento, os principais motivos que trouxeram o casal até a terapia e o que cada pessoa espera construir. A partir disso, definimos juntos os objetivos e o ritmo das sessões.",
-        ),
+        "custom_faq": [
+            (
+                "Como funciona a primeira sessão de terapia de casal?",
+                "Na primeira sessão, ouvimos a história do relacionamento, os principais motivos que trouxeram o casal até a terapia e o que cada pessoa espera construir. A partir disso, definimos juntos os objetivos e o ritmo das sessões.",
+            ),
+            (
+                "O psicólogo de casal toma partido de um dos dois?",
+                "Não. O papel do psicólogo de casal é manter uma postura ética, imparcial e acolhedora com os dois parceiros. O foco das sessões não é decidir quem tem razão, mas ajudar o casal a enxergar o ciclo de comunicação que gera sofrimento e construir novos acordos.",
+            ),
+            (
+                "E se um dos parceiros resistir a fazer terapia de casal?",
+                "É muito comum que uma das pessoas tome a iniciativa primeiro. Nessas situações, explicar que a terapia é um espaço seguro e sem julgamentos costuma ajudar — e também é possível iniciar um atendimento individual para ganhar clareza emocional antes de convidar o parceiro novamente.",
+            ),
+            (
+                "A terapia de casal online funciona tão bem quanto a presencial?",
+                "Sim. A terapia de casal online baseada na Terapia Cognitivo-Comportamental segue o mesmo rigor técnico e sigilo do atendimento presencial, permitindo que o casal participe da mesma sala ou de locais diferentes sem perder tempo com deslocamento.",
+            ),
+            (
+                "A sessão ocorre apenas de forma semanal?",
+                "A sessão ocorre semanalmente ou a cada dez dias. Quando o casal estiver em processo de alta terapêutica, poderá ser avaliada a possibilidade de espaçar os atendimentos para o formato quinzenal.",
+            ),
+            (
+                "Atende através de plano de saúde?",
+                "O atendimento psicológico é particular e não trabalhamos com planos de saúde. Para mais informações sobre valores e agendamentos, entre em contato pelo WhatsApp.",
+            ),
+        ],
+        "extra_faq": None,
     },
     {
         "path": "terapia-de-casal/perto-de-mim/index.html",
         "url": f"{SITE}/terapia-de-casal/perto-de-mim/",
         "nav_label": "Perto de Mim",
-        "title": "Psicóloga de Terapia de Casal Perto de Mim | Thalita Macedo",
-        "og_title": "Psicóloga de Terapia de Casal Perto de Mim | Thalita Macedo",
-        "description": "Procura terapia de casal perto de você? Conheça o atendimento online e presencial da psicóloga Thalita Macedo (CRP 03/22065), baseado em evidências.",
+        "title": "Psicóloga de Casal Perto de Mim | Terapia de Casal",
+        "og_title": "Psicóloga de Casal Perto de Mim | Terapia de Casal – Thalita Macedo",
+        "description": "Procurando psicólogo de casal ou psicóloga de casal perto de você? Terapia de casal online e presencial com Thalita Macedo (CRP 03/22065), baseada na TCC.",
         "phone": PHONE_SP,
         "wa_msg": "Olá, Thalita. Estou procurando terapia de casal e gostaria de consultar disponibilidade, por favor.",
         "unit": "main",
@@ -269,14 +277,14 @@ PAGES = [
             ("Terapia de Casal", "/terapia-de-casal/"),
             ("Perto de Mim", "/terapia-de-casal/perto-de-mim/"),
         ],
-        "hero_h1": '<span class="hero__title-l1">Terapia de casal<br class="br-m"> acessível</span><br class="br-wide"> para a rotina de vocês,<br class="br-m"> onde estiverem.',
-        "hero_lead1": "Procurando uma <strong>psicóloga de casal</strong> próxima ou com atendimento online flexível?",
-        "hero_lead2": "Ofereço acompanhamento psicológico baseado em evidências com opções presenciais (em São Paulo e Vitória da Conquista) e sessões online com o mesmo sigilo e acolhimento.",
+        "hero_h1": '<span class="hero__title-l1">Psicóloga de casal<br class="br-m"> perto de você</span><br class="br-wide"> presencial ou online,<br class="br-m"> no ritmo da sua rotina.',
+        "hero_lead1": "Procurando uma <strong>psicóloga de casal</strong> ou psicólogo de casal próximo, com atendimento presencial ou online?",
+        "hero_lead2": "Ofereço terapia de casal baseada em evidências com opções presenciais (em São Paulo e Vitória da Conquista) e sessões online com o mesmo sigilo e acolhimento.",
         "regional": {
             "eyebrow": "Presencial e Online",
             "title": "Como escolher entre atendimento presencial e online",
             "paragraphs": [
-                "Quando um casal pesquisa por terapia perto de casa ou do trabalho, o principal objetivo costuma ser encaixar a sessão na rotina sem transformar o deslocamento em mais uma fonte de estresse. Hoje, a terapia online regulamentada pelo Conselho Federal de Psicologia permite que o casal participe da mesma sala ou até de locais diferentes, mantendo total privacidade.",
+                "Quando um casal pesquisa por um psicólogo de casal perto de casa ou do trabalho, o principal objetivo costuma ser encaixar a sessão na rotina sem transformar o deslocamento em mais uma fonte de estresse. Hoje, a terapia de casal online regulamentada pelo Conselho Federal de Psicologia permite que o casal participe da mesma sala ou até de locais diferentes, mantendo total privacidade.",
                 "Para quem prefere o encontro presencial, há disponibilidade de consulta na região do Itaim Bibi / Faria Lima (São Paulo - SP) e no bairro Recreio (Vitória da Conquista - BA). A disponibilidade de horários e a modalidade ideal são confirmadas diretamente pelo WhatsApp.",
             ],
             "meta_title": "Onde e como funciona",
@@ -285,6 +293,11 @@ PAGES = [
                 "Presencial em São Paulo (região Itaim Bibi / Faria Lima)",
                 "Presencial em Vitória da Conquista - BA (bairro Recreio)",
                 "Confirmação rápida de horários e valores pelo WhatsApp",
+            ],
+            "nearby": [
+                ("São Paulo", "/terapia-de-casal/sao-paulo/"),
+                ("Itaim Bibi", "/terapia-de-casal/itaim-bibi/"),
+                ("Vitória da Conquista", "/terapia-de-casal/vitoria-da-conquista/"),
             ],
         },
         "extra_faq": (
@@ -296,39 +309,26 @@ PAGES = [
         "path": "terapia-de-casal/sao-paulo/index.html",
         "url": f"{SITE}/terapia-de-casal/sao-paulo/",
         "nav_label": "São Paulo",
-        "title": "Terapia de Casal em São Paulo | Psicóloga Thalita Macedo",
-        "og_title": "Terapia de Casal em São Paulo | Psicóloga Thalita Macedo",
-        "description": "Terapia de casal em São Paulo com a psicóloga Thalita Macedo (CRP 03/22065). Atendimento online e presencial na região da Faria Lima / Itaim Bibi.",
+        "title": "Terapia de Casal em São Paulo | Psicóloga de Casal",
+        "og_title": "Terapia de Casal em São Paulo | Psicóloga de Casal Thalita Macedo",
+        "description": "Terapia de casal em São Paulo com a psicóloga de casal Thalita Macedo (CRP 03/22065). Atendimento online e presencial na região da Faria Lima / Itaim Bibi.",
         "phone": PHONE_SP,
         "wa_msg": "Olá, Thalita. Gostaria de saber mais sobre a terapia de casal em São Paulo, por favor.",
         "unit": "sp",
-        "area_served": [
-            {
-                "@type": "City",
-                "name": "São Paulo",
-                "geo": {"@type": "GeoCoordinates", "latitude": -23.5505, "longitude": -46.6333},
-                "containedInPlace": {"@type": "AdministrativeArea", "name": "Estado de São Paulo"},
-            },
-            {
-                "@type": "AdministrativeArea",
-                "name": "Estado de São Paulo",
-                "containedInPlace": {"@type": "Country", "name": "Brasil"},
-            },
-            {"@type": "Country", "name": "Brasil"},
-        ],
+        "area_served": AREA_SERVED_SP,
         "breadcrumb": [
             ("Início", "/"),
             ("Terapia de Casal", "/terapia-de-casal/"),
             ("São Paulo", "/terapia-de-casal/sao-paulo/"),
         ],
-        "hero_h1": '<span class="hero__title-l1">Terapia de casal em<br class="br-m"> São Paulo</span><br class="br-wide"> para reconstruir o diálogo<br class="br-m"> no relacionamento.',
-        "hero_lead1": "Atendimento em <strong>terapia de casal em São Paulo</strong>, com abordagem Cognitivo-Comportamental.",
+        "hero_h1": '<span class="hero__title-l1">Terapia de casal em<br class="br-m"> São Paulo</span><br class="br-wide"> com psicóloga de casal<br class="br-m"> para fortalecer o diálogo.',
+        "hero_lead1": "Atendimento com <strong>psicóloga de casal em São Paulo</strong>, baseado na Terapia Cognitivo-Comportamental (TCC).",
         "hero_lead2": "Sessões pensadas para a realidade de casais paulistanos que buscam clareza emocional, redução de conflitos e mais conexão no dia a dia.",
         "regional": {
             "eyebrow": "São Paulo · SP",
-            "title": "Psicoterapia para casais na capital paulista",
+            "title": "Psicóloga de casal na capital paulista",
             "paragraphs": [
-                "O ritmo acelerado de São Paulo, as longas jornadas de trabalho e o tempo no trânsito costumam reduzir os espaços de conversa tranquila dentro de casa. Muitos casais chegam à terapia percebendo que passaram a conversar apenas sobre tarefas e pendências, deixando o afeto e a escuta em segundo plano.",
+                "O ritmo acelerado de São Paulo, as longas jornadas de trabalho e o tempo no trânsito costumam reduzir os espaços de conversa tranquila dentro de casa. Muitos casais procuram um psicólogo de casal percebendo que passaram a conversar apenas sobre tarefas e pendências, deixando o afeto e a escuta em segundo plano.",
                 "O acompanhamento pode ser feito de forma online — evitando deslocamentos pela cidade — ou presencialmente mediante agendamento na região da Av. Brigadeiro Faria Lima (Itaim Bibi), com fácil acesso a partir das zonas Oeste, Sul e Central.",
             ],
             "meta_title": "Atendimento em São Paulo",
@@ -337,6 +337,13 @@ PAGES = [
                 "Opção online para qualquer bairro de São Paulo e Grande SP",
                 "Sessões de 50 minutos, semanais ou a cada dez dias",
                 "WhatsApp São Paulo: (11) 91562-8953",
+            ],
+            "nearby": [
+                ("Itaim Bibi", "/terapia-de-casal/itaim-bibi/"),
+                ("Faria Lima", "/terapia-de-casal/faria-lima/"),
+                ("Pinheiros", "/terapia-de-casal/pinheiros/"),
+                ("Moema", "/terapia-de-casal/moema/"),
+                ("Jardim Paulista", "/terapia-de-casal/jardim-paulista/"),
             ],
         },
         "extra_faq": (
@@ -355,6 +362,7 @@ PAGES = [
         faq_q="Há atendimento presencial no Itaim Bibi?",
         faq_a="Sim, há opção presencial na Av. Brigadeiro Faria Lima, 3477 (Itaim Bibi), sujeita à disponibilidade de horários, além da modalidade online.",
         unit_note="Referência presencial no bairro: Av. Brig. Faria Lima, 3477",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Faria Lima", "/terapia-de-casal/faria-lima/"), ("Vila Olímpia", "/terapia-de-casal/vila-olimpia/"), ("Vila Nova Conceição", "/terapia-de-casal/vila-nova-conceicao/")],
     ),
     sp_neighborhood(
         slug="faria-lima",
@@ -367,6 +375,7 @@ PAGES = [
         faq_q="É possível conciliar as sessões com a rotina de trabalho na Faria Lima?",
         faq_a="Sim. Trabalhamos com horários combinados previamente e possibilidade de formato online ou presencial na região da Av. Brig. Faria Lima, 3477, conforme disponibilidade.",
         unit_note="Referência na própria avenida: Av. Brig. Faria Lima, 3477",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Itaim Bibi", "/terapia-de-casal/itaim-bibi/"), ("Pinheiros", "/terapia-de-casal/pinheiros/"), ("Jardim Paulista", "/terapia-de-casal/jardim-paulista/")],
     ),
     sp_neighborhood(
         slug="pinheiros",
@@ -379,6 +388,7 @@ PAGES = [
         faq_q="Como funciona o deslocamento de Pinheiros até o atendimento presencial?",
         faq_a="A referência presencial na Av. Brig. Faria Lima, 3477 fica na continuação direta de Pinheiros, com acesso rápido pela própria avenida. Caso prefiram, o casal pode optar pelo atendimento online.",
         unit_note="Fácil acesso a partir de Pinheiros (eixo Av. Faria Lima)",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Faria Lima", "/terapia-de-casal/faria-lima/"), ("Vila Madalena", "/terapia-de-casal/vila-madalena/"), ("Jardim Paulista", "/terapia-de-casal/jardim-paulista/")],
     ),
     sp_neighborhood(
         slug="vila-madalena",
@@ -391,6 +401,7 @@ PAGES = [
         faq_q="Podemos alternar ou escolher entre online e presencial morando na Vila Madalena?",
         faq_a="A modalidade ideal é alinhada diretamente no agendamento pelo WhatsApp, verificando a disponibilidade presencial na região da Faria Lima ou o formato online.",
         unit_note="Proximidade à zona oeste (Itaim Bibi / Faria Lima) e opção online",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Pinheiros", "/terapia-de-casal/pinheiros/"), ("Higienópolis", "/terapia-de-casal/higienopolis/"), ("Faria Lima", "/terapia-de-casal/faria-lima/")],
     ),
     sp_neighborhood(
         slug="vila-mariana",
@@ -403,6 +414,7 @@ PAGES = [
         faq_q="Morando na Vila Mariana, vale a pena fazer terapia de casal online?",
         faq_a="Para muitos casais da Vila Mariana, o formato online garante constância semanal sem gasto de tempo em deslocamento. Também é possível consultar horários presenciais na região da Faria Lima.",
         unit_note="Atendimento online prático e opção presencial no eixo Faria Lima",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Moema", "/terapia-de-casal/moema/"), ("Jardim Paulista", "/terapia-de-casal/jardim-paulista/"), ("Vila Nova Conceição", "/terapia-de-casal/vila-nova-conceicao/")],
     ),
     sp_neighborhood(
         slug="higienopolis",
@@ -415,6 +427,7 @@ PAGES = [
         faq_q="Como agendar terapia de casal para quem mora em Higienópolis?",
         faq_a="O agendamento é feito diretamente pelo WhatsApp (11) 91562-8953, onde verificamos o melhor horário e definimos a modalidade online ou presencial.",
         unit_note="Atendimento online reservado e referência presencial na Faria Lima",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Jardim Paulista", "/terapia-de-casal/jardim-paulista/"), ("Vila Madalena", "/terapia-de-casal/vila-madalena/"), ("Pinheiros", "/terapia-de-casal/pinheiros/")],
     ),
     sp_neighborhood(
         slug="jardim-paulista",
@@ -427,6 +440,7 @@ PAGES = [
         faq_q="O atendimento fica próximo ao Jardim Paulista?",
         faq_a="Sim. A referência presencial na Av. Brig. Faria Lima, 3477 fica muito próxima ao Jardim Paulista, além da opção de atendimento online.",
         unit_note="Vizinho à referência presencial (Av. Brig. Faria Lima, 3477)",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Itaim Bibi", "/terapia-de-casal/itaim-bibi/"), ("Faria Lima", "/terapia-de-casal/faria-lima/"), ("Higienópolis", "/terapia-de-casal/higienopolis/")],
     ),
     sp_neighborhood(
         slug="moema",
@@ -439,6 +453,7 @@ PAGES = [
         faq_q="Como funciona a terapia de casal para quem mora em Moema?",
         faq_a="As sessões têm 50 minutos, com frequência semanal ou a cada dez dias, podendo ser realizadas online ou presencialmente na região próxima do Itaim Bibi / Faria Lima, conforme agenda.",
         unit_note="Fácil acesso a partir de Moema (Itaim Bibi / Faria Lima) e online",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Vila Nova Conceição", "/terapia-de-casal/vila-nova-conceicao/"), ("Vila Mariana", "/terapia-de-casal/vila-mariana/"), ("Brooklin", "/terapia-de-casal/brooklin/")],
     ),
     sp_neighborhood(
         slug="vila-olimpia",
@@ -451,6 +466,7 @@ PAGES = [
         faq_q="Há atendimento próximo à Vila Olímpia?",
         faq_a="Sim. A região da Av. Brig. Faria Lima, 3477 (Itaim Bibi) faz divisa com a Vila Olímpia, oferecendo fácil acesso presencial, além da modalidade online.",
         unit_note="Ao lado da Vila Olímpia (Av. Brig. Faria Lima, 3477) e online",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Itaim Bibi", "/terapia-de-casal/itaim-bibi/"), ("Brooklin", "/terapia-de-casal/brooklin/"), ("Vila Nova Conceição", "/terapia-de-casal/vila-nova-conceicao/")],
     ),
     sp_neighborhood(
         slug="vila-nova-conceicao",
@@ -463,6 +479,7 @@ PAGES = [
         faq_q="O atendimento presencial fica perto da Vila Nova Conceição?",
         faq_a="Sim, a referência na Av. Brig. Faria Lima, 3477 fica imediatamente ao lado da Vila Nova Conceição. A disponibilidade presencial e online é confirmada pelo WhatsApp.",
         unit_note="Vizinho à Vila Nova Conceição (Av. Brig. Faria Lima, 3477) e online",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Itaim Bibi", "/terapia-de-casal/itaim-bibi/"), ("Moema", "/terapia-de-casal/moema/"), ("Vila Olímpia", "/terapia-de-casal/vila-olimpia/")],
     ),
     sp_neighborhood(
         slug="brooklin",
@@ -475,45 +492,33 @@ PAGES = [
         faq_q="Quem mora no Brooklin pode fazer terapia presencial ou online?",
         faq_a="Ambas as opções estão disponíveis conforme agenda: atendimento online por videochamada segura ou presencial na região próxima do Itaim Bibi / Faria Lima.",
         unit_note="Acesso rápido pelo eixo Berrini / Faria Lima e opção online",
+        nearby=[("São Paulo", "/terapia-de-casal/sao-paulo/"), ("Vila Olímpia", "/terapia-de-casal/vila-olimpia/"), ("Moema", "/terapia-de-casal/moema/"), ("Itaim Bibi", "/terapia-de-casal/itaim-bibi/")],
     ),
     {
         "path": "terapia-de-casal/vitoria-da-conquista/index.html",
         "url": f"{SITE}/terapia-de-casal/vitoria-da-conquista/",
         "nav_label": "Vitória da Conquista",
-        "title": "Terapia de Casal em Vitória da Conquista | Psicóloga Thalita Macedo",
-        "og_title": "Terapia de Casal em Vitória da Conquista | Psicóloga Thalita Macedo",
-        "description": "Terapia de casal em Vitória da Conquista (BA) com a psicóloga Thalita Macedo (CRP 03/22065). Atendimento presencial no Recreio e online, baseado na TCC.",
+        "title": "Terapia de Casal em Vitória da Conquista | Psicóloga de Casal",
+        "og_title": "Terapia de Casal em Vitória da Conquista | Psicóloga de Casal Thalita Macedo",
+        "description": "Terapia de casal em Vitória da Conquista (BA) com a psicóloga de casal Thalita Macedo (CRP 03/22065). Atendimento presencial no Recreio e online, baseado na TCC.",
         "phone": PHONE_BA,
         "wa_msg": "Olá, Thalita. Gostaria de saber mais sobre a terapia de casal em Vitória da Conquista, por favor.",
         "unit": "ba",
-        "area_served": [
-            {
-                "@type": "City",
-                "name": "Vitória da Conquista",
-                "geo": GEO_BA,
-                "containedInPlace": {"@type": "AdministrativeArea", "name": "Bahia"},
-            },
-            {
-                "@type": "AdministrativeArea",
-                "name": "Bahia",
-                "containedInPlace": {"@type": "Country", "name": "Brasil"},
-            },
-            {"@type": "Country", "name": "Brasil"},
-        ],
+        "area_served": AREA_SERVED_BA,
         "breadcrumb": [
             ("Início", "/"),
             ("Terapia de Casal", "/terapia-de-casal/"),
             ("Vitória da Conquista", "/terapia-de-casal/vitoria-da-conquista/"),
         ],
-        "hero_h1": '<span class="hero__title-l1">Terapia de casal em<br class="br-m"> Vitória da Conquista</span><br class="br-wide"> com escuta ética e<br class="br-m"> acolhedora.',
-        "hero_lead1": "Sou <strong>psicóloga clínica (CRP 03/22065)</strong> e terapeuta de casais em Vitória da Conquista, na Bahia.",
+        "hero_h1": '<span class="hero__title-l1">Terapia de casal em<br class="br-m"> Vitória da Conquista</span><br class="br-wide"> com psicóloga de casal<br class="br-m"> e escuta acolhedora.',
+        "hero_lead1": "Sou Thalita Macedo, <strong>psicóloga de casal (CRP 03/22065)</strong> e psicóloga clínica em Vitória da Conquista, na Bahia.",
         "hero_lead2": "Atendimento presencial no bairro Recreio e online, baseado na Terapia Cognitivo-Comportamental (TCC), para fortalecer o diálogo, a confiança e o bem-estar do casal.",
         "regional": {
             "eyebrow": "Vitória da Conquista · Bahia",
             "title": "Atendimento presencial no Recreio e online na Bahia",
             "paragraphs": [
                 "Em Vitória da Conquista, o atendimento presencial acontece na Av. Otávio Santos, 227 – Recreio, em um ambiente reservado e acolhedor pensado para oferecer conforto e sigilo ao casal.",
-                "Para casais que preferem maior praticidade ou residem em cidades vizinhas do sudoeste baiano, as sessões também podem ser realizadas online, mantendo a mesma estrutura clínica da Terapia Cognitivo-Comportamental.",
+                "Para casais que procuram um psicólogo de casal na região ou residem em cidades vizinhas do sudoeste baiano, as sessões também podem ser realizadas online, mantendo a mesma estrutura clínica da Terapia Cognitivo-Comportamental.",
             ],
             "meta_title": "Unidade Vitória da Conquista",
             "bullets": [
@@ -521,6 +526,10 @@ PAGES = [
                 "Atendimento presencial e online (consulte horários disponíveis)",
                 "Sessões de 50 minutos, semanais ou a cada dez dias",
                 "Agendamento pelo WhatsApp (77) 99919-3730",
+            ],
+            "nearby": [
+                ("Perto de Mim (Online)", "/terapia-de-casal/perto-de-mim/"),
+                ("São Paulo", "/terapia-de-casal/sao-paulo/"),
             ],
         },
         "extra_faq": (
@@ -531,6 +540,28 @@ PAGES = [
 ]
 
 
+def get_faq_items(page: dict) -> list:
+    if page.get("custom_faq"):
+        return list(page["custom_faq"])
+    items = [
+        (
+            "Como funciona o atendimento com Terapia Cognitivo-Comportamental?",
+            "O atendimento com Terapia Cognitivo-Comportamental (TCC) funciona de forma estruturada e focada em objetivos específicos. Ela é uma abordagem baseada em evidências, muito utilizada para tratar questões de relacionamento, ansiedade, depressão, fobias, transtornos alimentares, entre outros.",
+        ),
+        (
+            "Atende através de plano de saúde?",
+            "O atendimento psicológico é particular e não trabalhamos com planos de saúde. Para mais informações sobre valores e agendamentos, entre em contato.",
+        ),
+        (
+            "A sessão ocorre apenas de forma semanal?",
+            "A sessão ocorre semanalmente ou a cada dez dias. Quando o paciente ou o casal estiver em processo de alta terapêutica, poderá ser avaliada a possibilidade de espaçar os atendimentos para o formato quinzenal.",
+        ),
+    ]
+    if page.get("extra_faq"):
+        items.insert(0, page["extra_faq"])
+    return items
+
+
 def build_jsonld(page: dict) -> str:
     webpage_id = f"{page['url']}#webpage"
     unit = page["unit"]
@@ -539,8 +570,9 @@ def build_jsonld(page: dict) -> str:
     negocio = {
         "@type": "ProfessionalService",
         "@id": f"{SITE}/#negocio",
-        "name": "Thalita Macedo | Psicóloga",
-        "description": "Psicóloga clínica e terapeuta de casais (CRP 03/22065). Atendimento em terapia de casal e psicoterapia individual com abordagem cognitivo-comportamental.",
+        "name": "Thalita Macedo | Psicóloga de Casal",
+        "alternateName": "Thalita Macedo | Terapia de Casal",
+        "description": "Psicóloga de casal e terapeuta de casais (CRP 03/22065). Atendimento em terapia de casal e psicoterapia individual com abordagem cognitivo-comportamental.",
         "url": f"{SITE}/",
         "image": IMG_LIST,
         "logo": f"{SITE}/img/logo-cabecalho.png",
@@ -650,8 +682,8 @@ def build_jsonld(page: dict) -> str:
             "@type": "Person",
             "@id": f"{SITE}/#thalita",
             "name": "Thalita Macedo",
-            "jobTitle": "Psicóloga clínica e terapeuta de casais",
-            "description": "Psicóloga clínica com atuação em terapia de casal e Terapia Cognitivo-Comportamental.",
+            "jobTitle": "Psicóloga de casal e psicóloga clínica",
+            "description": "Psicóloga de casal e psicóloga clínica com atuação em terapia de casal e Terapia Cognitivo-Comportamental.",
             "image": IMG_LIST,
             "url": f"{SITE}/",
             "mainEntityOfPage": {"@id": f"{SITE}/#webpage"},
@@ -710,6 +742,25 @@ def build_jsonld(page: dict) -> str:
             ],
         })
 
+    faq_items = get_faq_items(page)
+    if faq_items:
+        graph.append({
+            "@type": "FAQPage",
+            "@id": f"{page['url']}#faq",
+            "isPartOf": {"@id": webpage_id},
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": a,
+                    },
+                }
+                for q, a in faq_items
+            ],
+        })
+
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 
@@ -722,6 +773,23 @@ def render_regional(page: dict, wa_href: str) -> str:
         f'            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{esc(b)}</li>'
         for b in reg["bullets"]
     )
+    nearby_html = ""
+    if reg.get("nearby"):
+        links = "\n".join(
+            f'              <li><a href="{esc(href)}">{esc(label)}</a></li>'
+            for label, href in reg["nearby"]
+        )
+        nearby_html = (
+            '\n          <div class="regional__nearby">\n'
+            '            <p class="regional__nearby-label">Outras regiões próximas</p>\n'
+            '            <ul class="regional__nearby-list">\n'
+            f"{links}\n"
+            "            </ul>\n"
+            "          </div>"
+        )
+    hub_link_html = ""
+    if not page.get("is_pillar"):
+        hub_link_html = '\n        <a class="regional__hub-link" href="/terapia-de-casal/">Ver guia completo de Terapia de Casal →</a>'
     return f"""
 <!-- ============ CONTEXTO REGIONAL / SERVIÇO ============ -->
 <section class="regional" id="atendimento-local" aria-labelledby="regional-titulo">
@@ -730,14 +798,14 @@ def render_regional(page: dict, wa_href: str) -> str:
       <div class="regional__body">
         <p class="eyebrow">{esc(reg["eyebrow"])}</p>
         <h2 id="regional-titulo" class="h2">{esc(reg["title"])}</h2>
-{paras}
+{paras}{nearby_html}
       </div>
       <aside class="regional__meta">
         <h3 class="regional__meta-title">{esc(reg["meta_title"])}</h3>
         <ul class="checklist">
 {bullets}
         </ul>
-        <a class="btn btn--primary" href="{wa_href}" target="_blank" rel="noopener">Consultar Horários</a>
+        <a class="btn btn--primary" href="{wa_href}" target="_blank" rel="noopener">Consultar Horários</a>{hub_link_html}
       </aside>
     </div>
   </div>
@@ -745,41 +813,84 @@ def render_regional(page: dict, wa_href: str) -> str:
 """
 
 
-def render_footer_regions(current_url: str) -> str:
-    links = []
-    for p in PAGES:
-        href = "/" if p.get("is_home") else p["url"].replace(SITE, "")
-        aria = ' aria-current="page"' if p["url"] == current_url else ""
-        links.append(f'      <li><a href="{esc(href)}"{aria}>{esc(p["nav_label"])}</a></li>')
-    joined = "\n".join(links)
-    return (
-        '  <nav class="site-footer__regions" aria-label="Páginas de Terapia de Casal e regiões atendidas">\n'
-        '    <p class="site-footer__regions-title">Terapia de Casal e Regiões Atendidas</p>\n'
-        '    <ul class="site-footer__regions-list">\n'
-        f"{joined}\n"
-        "    </ul>\n"
-        "  </nav>\n"
+def render_pillar_guide(page: dict) -> str:
+    if not page.get("is_pillar"):
+        return ""
+    return """
+<!-- ============ GUIA: COMO FUNCIONA A TERAPIA DE CASAL ============ -->
+<section class="guide" id="guia-terapia-casal" aria-labelledby="guia-titulo">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Passo a passo</p>
+      <h2 id="guia-titulo" class="h2">Como funciona a terapia de casal na prática</h2>
+      <p class="section-head__sub section-head__sub--plain">Entenda o papel da psicóloga de casal em cada etapa do acompanhamento.</p>
+    </header>
+    <div class="guide__grid">
+      <article class="guide__card">
+        <span class="guide__num" aria-hidden="true">1</span>
+        <h3>Avaliação inicial do casal</h3>
+        <p>Nas primeiras sessões, os dois parceiros têm espaço igual de escuta para relatar a história do relacionamento, os conflitos recorrentes e o que cada um espera construir.</p>
+      </article>
+      <article class="guide__card">
+        <span class="guide__num" aria-hidden="true">2</span>
+        <h3>Plano estruturado na TCC</h3>
+        <p>Identificamos os gatilhos de discussão, crenças e padrões de comunicação que alimentam o desgaste, definindo objetivos claros e estratégias práticas para o dia a dia.</p>
+      </article>
+      <article class="guide__card">
+        <span class="guide__num" aria-hidden="true">3</span>
+        <h3>Novos acordos e autonomia</h3>
+        <p>O casal desenvolve ferramentas de regulação emocional, escuta ativa e reconstrução da confiança para sustentar uma convivência mais leve — ou decidir o futuro com clareza.</p>
+      </article>
+    </div>
+  </div>
+</section>
+"""
+
+
+def render_pillar_locations(page: dict) -> str:
+    if not page.get("is_pillar"):
+        return ""
+    sp_pages = [p for p in PAGES if p["unit"] == "sp"]
+    other_pages = [p for p in PAGES if p["path"] in ("terapia-de-casal/vitoria-da-conquista/index.html", "terapia-de-casal/perto-de-mim/index.html")]
+    sp_links = "\n".join(
+        f'            <li><a href="{esc(p["url"].replace(SITE, ""))}">{esc(p["nav_label"])}</a></li>'
+        for p in sp_pages
     )
+    other_links = "\n".join(
+        f'            <li><a href="{esc(p["url"].replace(SITE, ""))}">{esc(p["nav_label"])}</a></li>'
+        for p in other_pages
+    )
+    return f"""
+<!-- ============ REGIÕES ATENDIDAS (HUB LOCAL) ============ -->
+<section class="locations" id="regioes" aria-labelledby="regioes-titulo">
+  <div class="container">
+    <div class="locations__card">
+      <div>
+        <p class="eyebrow">Presencial e Online</p>
+        <h2 id="regioes-titulo" class="h2">Regiões de Atendimento</h2>
+      </div>
+      <div class="locations__groups">
+        <div class="locations__group">
+          <h3>São Paulo e Bairros</h3>
+          <ul class="locations__list">
+{sp_links}
+          </ul>
+        </div>
+        <div class="locations__group">
+          <h3>Bahia e Atendimento Online</h3>
+          <ul class="locations__list">
+{other_links}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+"""
 
 
 def render_faq(page: dict) -> str:
-    items = [
-        (
-            "Como funciona o atendimento com Terapia Cognitivo-Comportamental?",
-            "O atendimento com Terapia Cognitivo-Comportamental (TCC) funciona de forma estruturada e focada em objetivos específicos. Ela é uma abordagem baseada em evidências, muito utilizada para tratar questões de relacionamento, ansiedade, depressão, fobias, transtornos alimentares, entre outros.",
-        ),
-        (
-            "Atende através de plano de saúde?",
-            "O atendimento psicológico é particular e não trabalhamos com planos de saúde. Para mais informações sobre valores e agendamentos, entre em contato.",
-        ),
-        (
-            "A sessão ocorre apenas de forma semanal?",
-            "A sessão ocorre semanalmente ou a cada dez dias. Quando o paciente ou o casal estiver em processo de alta terapêutica, poderá ser avaliada a possibilidade de espaçar os atendimentos para o formato quinzenal.",
-        ),
-    ]
-    if page["extra_faq"]:
-        items.insert(0, page["extra_faq"])
-
+    items = get_faq_items(page)
     html_items = []
     for idx, (q, a) in enumerate(items):
         open_attr = " open" if idx == 0 else ""
@@ -792,6 +903,79 @@ def render_faq(page: dict) -> str:
     return "\n".join(html_items)
 
 
+def render_nav_items(page: dict) -> str:
+    if page.get("is_home"):
+        items = [
+            ("#inicio", "Início"),
+            ("#sobre", "Sobre Mim"),
+            ("#terapia", "Terapia"),
+            ("#missao", "Missão"),
+            ("#duvidas", "Dúvidas"),
+        ]
+    elif page.get("is_pillar"):
+        items = [
+            ("/", "Início"),
+            ("#guia-terapia-casal", "Como Funciona"),
+            ("#sobre", "Sobre Mim"),
+            ("#atendimento", "Sessões"),
+            ("#duvidas", "Dúvidas"),
+        ]
+    else:
+        items = [
+            ("/", "Início"),
+            ("/terapia-de-casal/", "Terapia de Casal"),
+            ("#sobre", "Sobre Mim"),
+            ("#atendimento", "Sessões"),
+            ("#duvidas", "Dúvidas"),
+        ]
+    return "\n".join(f'        <li><a href="{esc(href)}" data-nav>{esc(label)}</a></li>' for href, label in items)
+
+
+def render_mission_section(page: dict) -> str:
+    if not page.get("is_home"):
+        return ""
+    return """
+<!-- ============ MISSÃO ============ -->
+<section class="direct section" id="missao" aria-labelledby="direcionado-titulo">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="direcionado-titulo" class="h2">Missão</h2>
+      <p class="section-head__sub">PROPÓSITO, VISÃO E VALORES</p>
+    </header>
+
+    <div class="carousel carousel--wide" data-carousel data-per="2" role="region" aria-roledescription="carrossel" aria-label="Missão e Instagram">
+      <div class="carousel__viewport" tabindex="0">
+        <div class="carousel__track">
+          <article class="carousel__slide card card--icon" aria-roledescription="slide" aria-label="1 de 2">
+            <span class="icon-arch" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+            <h3 class="card__title card__title--center">Missão</h3>
+            <p>Oferecer atendimentos fundamentados na Terapia Cognitivo-Comportamental, com ética, responsabilidade e sigilo, garantindo um espaço seguro e acolhedor. Buscar constante atualização profissional para proporcionar um cuidado qualificado, auxiliando cada pessoa no autoconhecimento, desenvolvimento e fortalecimento emocional.</p>
+            <ul class="checklist">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Atendimento semanal ou a cada dez dias</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Individual ou em dupla</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>50 minutos por atendimento</li>
+            </ul>
+          </article>
+          <article class="carousel__slide card card--icon" aria-roledescription="slide" aria-label="2 de 2">
+            <span class="icon-arch" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
+            <h3 class="card__title card__title--center">Instagram</h3>
+            <p>Meu Instagram é dedicado a casais, indivíduos e profissionais da psicologia que buscam ampliar seus conhecimentos e aprofundar a prática clínica, com conteúdos sobre autoconhecimento, desenvolvimento pessoal, abordagens terapêuticas e troca de experiências.</p>
+            <p>Um espaço para compartilhar dicas, fortalecer relações e conectar pessoas interessadas na psicologia. Siga-me e enriqueça sua jornada pessoal e profissional com conteúdos relevantes!</p>
+            <a class="btn btn--primary card__cta" href="https://www.instagram.com/thalitamacedopsi/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg>Siga-me</a>
+          </article>
+        </div>
+      </div>
+      <div class="carousel__controls">
+        <button class="carousel__btn" type="button" data-prev aria-label="Slide anterior"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+        <div class="carousel__dots" role="group" aria-label="Escolher slide"></div>
+        <button class="carousel__btn" type="button" data-next aria-label="Próximo slide"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+
+
 def render_page(page: dict) -> str:
     is_home = bool(page.get("is_home"))
     prefix = "" if is_home else "/"
@@ -802,13 +986,17 @@ def render_page(page: dict) -> str:
         else "Thalita Macedo, psicóloga. Voltar para a página inicial"
     )
     footer_logo_aria = "Voltar ao início" if is_home else "Voltar para a página inicial"
-    home_nav_href = "#inicio" if is_home else "/"
+    hero_more_href = "#terapia" if is_home else "#atendimento-local"
     phone = page["phone"]
     wa_href = wa_url(phone["raw"], page["wa_msg"])
     jsonld = build_jsonld(page)
+    nav_items_html = render_nav_items(page)
     regional_html = render_regional(page, wa_href)
+    pillar_guide_html = render_pillar_guide(page)
+    mission_html = render_mission_section(page)
+    pillar_locations_html = render_pillar_locations(page)
     faq_html = render_faq(page)
-    footer_regions_html = render_footer_regions(page["url"])
+    casal_card_more = '\n            <a class="card__more" href="/terapia-de-casal/">Saiba mais sobre Terapia de Casal →</a>' if is_home else ""
 
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -885,11 +1073,7 @@ def render_page(page: dict) -> str:
 
     <nav class="nav" id="menu" aria-label="Principal">
       <ul class="nav__list">
-        <li><a href="{home_nav_href}" data-nav>Início</a></li>
-        <li><a href="#sobre" data-nav>Sobre Mim</a></li>
-        <li><a href="#terapia" data-nav>Terapia</a></li>
-        <li><a href="#missao" data-nav>Missão</a></li>
-        <li><a href="#duvidas" data-nav>Dúvidas</a></li>
+{nav_items_html}
       </ul>
     </nav>
 
@@ -923,7 +1107,7 @@ def render_page(page: dict) -> str:
           </ul>
           <div class="hero__btns">
             <a class="hero-btn hero-btn--primary" href="{wa_href}" target="_blank" rel="noopener">Entrar em Contato</a>
-            <a class="hero-btn hero-btn--light" href="#terapia">Saiba Mais</a>
+            <a class="hero-btn hero-btn--light" href="{hero_more_href}">Saiba Mais</a>
           </div>
         </div>
       </div>
@@ -935,7 +1119,7 @@ def render_page(page: dict) -> str:
     </div>
   </div>
 </section>
-{regional_html}
+{regional_html}{pillar_guide_html}
 <!-- ============ SOBRE MIM ============ -->
 <section class="about" id="sobre" aria-labelledby="sobre-titulo">
   <div class="container about__head-wrap">
@@ -998,7 +1182,7 @@ def render_page(page: dict) -> str:
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Eventos traumáticos ou mudanças bruscas</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Desejo de separação sem clareza</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Entre outros</li>
-            </ul>
+            </ul>{casal_card_more}
           </article>
           <article class="carousel__slide card card--list" aria-roledescription="slide" aria-label="2 de 2">
             <h3 class="card__title">Terapia Individual</h3>
@@ -1035,45 +1219,7 @@ def render_page(page: dict) -> str:
   </div>
 </section>
 
-<!-- ============ MISSÃO ============ -->
-<section class="direct section" id="missao" aria-labelledby="direcionado-titulo">
-  <div class="container">
-    <header class="section-head">
-      <h2 id="direcionado-titulo" class="h2">Missão</h2>
-      <p class="section-head__sub">PROPÓSITO, VISÃO E VALORES</p>
-    </header>
-
-    <div class="carousel carousel--wide" data-carousel data-per="2" role="region" aria-roledescription="carrossel" aria-label="Missão e Instagram">
-      <div class="carousel__viewport" tabindex="0">
-        <div class="carousel__track">
-          <article class="carousel__slide card card--icon" aria-roledescription="slide" aria-label="1 de 2">
-            <span class="icon-arch" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
-            <h3 class="card__title card__title--center">Missão</h3>
-            <p>Oferecer atendimentos fundamentados na Terapia Cognitivo-Comportamental, com ética, responsabilidade e sigilo, garantindo um espaço seguro e acolhedor. Buscar constante atualização profissional para proporcionar um cuidado qualificado, auxiliando cada pessoa no autoconhecimento, desenvolvimento e fortalecimento emocional.</p>
-            <ul class="checklist">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Atendimento semanal ou a cada dez dias</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Individual ou em dupla</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>50 minutos por atendimento</li>
-            </ul>
-          </article>
-          <article class="carousel__slide card card--icon" aria-roledescription="slide" aria-label="2 de 2">
-            <span class="icon-arch" aria-hidden="true"><svg class="icon"><use href="#i-heart"/></svg></span>
-            <h3 class="card__title card__title--center">Instagram</h3>
-            <p>Meu Instagram é dedicado a casais, indivíduos e profissionais da psicologia que buscam ampliar seus conhecimentos e aprofundar a prática clínica, com conteúdos sobre autoconhecimento, desenvolvimento pessoal, abordagens terapêuticas e troca de experiências.</p>
-            <p>Um espaço para compartilhar dicas, fortalecer relações e conectar pessoas interessadas na psicologia. Siga-me e enriqueça sua jornada pessoal e profissional com conteúdos relevantes!</p>
-            <a class="btn btn--primary card__cta" href="https://www.instagram.com/thalitamacedopsi/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg>Siga-me</a>
-          </article>
-        </div>
-      </div>
-      <div class="carousel__controls">
-        <button class="carousel__btn" type="button" data-prev aria-label="Slide anterior"><svg class="icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
-        <div class="carousel__dots" role="group" aria-label="Escolher slide"></div>
-        <button class="carousel__btn" type="button" data-next aria-label="Próximo slide"><svg class="icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
-      </div>
-    </div>
-  </div>
-</section>
-
+{mission_html}
 <!-- ============ COMO FUNCIONAM AS SESSÕES ============ -->
 <section class="sessions on-dark section" id="atendimento" aria-labelledby="sessoes-titulo">
   <div class="container">
@@ -1183,6 +1329,7 @@ def render_page(page: dict) -> str:
   </div>
 </section>
 
+{pillar_locations_html}
 <!-- ============ CONTATO ============ -->
 <section class="contact section" id="contato" aria-labelledby="contato-titulo">
   <div class="contact__watermark" aria-hidden="true"><span>PSICOLOGIA</span><span>PSICOLOGIA</span></div>
@@ -1222,7 +1369,7 @@ def render_page(page: dict) -> str:
   <a class="site-footer__logo" href="{logo_href}" aria-label="{footer_logo_aria}">
     <img src="{prefix}img/logo-rodape.svg" width="640" height="372" loading="lazy" alt="Thalita Macedo, Psicóloga CRP 03/22065">
   </a>
-{footer_regions_html}  <p class="site-footer__copy">Copyright © <span data-year>2026</span> Thalita Macedo · CRP 03/22065 - Todos os direitos reservados.</p>
+  <p class="site-footer__copy">Copyright © <span data-year>2026</span> Thalita Macedo · CRP 03/22065 - Todos os direitos reservados.</p>
 </footer>
 
 <!-- Botões flutuantes -->

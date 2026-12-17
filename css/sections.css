@@ -475,3 +475,86 @@
 @media (min-width: 900px) {
   .regional__card { grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr); gap: 2.5rem; align-items: start; }
 }
+.regional__hub-link {
+  display: inline-flex; align-items: center; gap: .35rem;
+  margin-top: .25rem; font-size: .9rem; font-weight: 600; color: var(--clay-700);
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(143, 72, 36, .35);
+}
+.regional__hub-link:hover { color: var(--ink); text-decoration-color: currentColor; }
+.regional__nearby {
+  margin-top: .5rem; padding-top: .85rem;
+  border-top: 1px solid rgba(42, 31, 27, .1);
+}
+.regional__nearby-label {
+  font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: .5rem;
+}
+.regional__nearby-list {
+  display: flex; flex-wrap: wrap; gap: .4rem .55rem;
+}
+.regional__nearby-list a {
+  display: inline-block; padding: .28rem .7rem; border-radius: 999px;
+  background: #fff; border: 1px solid rgba(143, 72, 36, .22);
+  font-size: .85rem; font-weight: 500; color: var(--clay-700);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.regional__nearby-list a:hover {
+  background: var(--brand); border-color: var(--brand); color: #fff;
+}
+
+/* ---------- GUIA PILAR (página /terapia-de-casal/) ---------- */
+.guide { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.guide__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem;
+}
+@media (min-width: 900px) {
+  .guide__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.guide__card {
+  display: flex; flex-direction: column; gap: .85rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: #fff; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+.guide__num {
+  display: inline-grid; place-items: center;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: var(--brand); color: #fff;
+  font-weight: 700; font-size: 1rem;
+}
+.guide__card h3 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); line-height: 1.25; color: var(--clay-600);
+}
+.guide__card p { color: var(--ink); line-height: 1.6; }
+
+/* ---------- REGIÕES ATENDIDAS (apenas na página pilar /terapia-de-casal/) ---------- */
+.locations { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.locations__card {
+  display: grid; gap: 1.5rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  background: #FAFBFD; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+.locations__groups {
+  display: grid; gap: 1.5rem;
+}
+@media (min-width: 860px) {
+  .locations__groups { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; }
+}
+.locations__group h3 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: 1.25rem; color: var(--clay-600); margin-bottom: .75rem;
+}
+.locations__list {
+  display: flex; flex-wrap: wrap; gap: .5rem .65rem;
+}
+.locations__list a {
+  display: inline-block; padding: .42rem .9rem; border-radius: 999px;
+  background: #fff; border: 1px solid rgba(143, 72, 36, .24);
+  font-size: .9rem; font-weight: 500; color: var(--clay-700);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.locations__list a:hover {
+  background: var(--brand); border-color: var(--brand); color: #fff;
+}
